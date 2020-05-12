@@ -27,7 +27,7 @@ const routes = [
     path: "/register",
     name: "Register",
     component: Register,
-    meta: { requiresAuth: true }
+    meta: { requiresAuth: false }
   },
   {
     path: "/rxSetting",
