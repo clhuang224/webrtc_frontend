@@ -22,16 +22,22 @@ export default {
       function() {
         this.logoShowing = false;
       }.bind(this),
-      3000
+      1000
     );
   },
 };
 </script>
 <style lang="scss">
+@import "./assets/scss/_variable.scss";
 @import "./assets/scss/_reset.scss";
+* {
+  font-family: $font-family-primary;
+  font-weight: $font-weight-regular;
+}
 #app {
   margin: auto;
-  min-width: 320px;
+  min-width: $mobile-small;
+  height: 100vh;
   & > .cover {
     position: fixed;
     height: 100vh;
@@ -41,6 +47,7 @@ export default {
     justify-content: center;
     align-items: center;
     transition: 0.5s all;
+    z-index: 999;
     img {
       width: 100%;
       height: auto;

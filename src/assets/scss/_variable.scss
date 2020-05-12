@@ -1,0 +1,72 @@
+// font
+
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;700&display=swap");
+
+@mixin font-size-small {
+  font-size: 12px;
+  line-height: 1;
+  letter-spacing: normal;
+}
+@mixin font-size-regular {
+  font-size: 16px;
+  line-height: 1;
+  letter-spacing: normal;
+}
+@mixin font-size-middle {
+  font-size: 20px;
+  line-height: 1.2;
+  letter-spacing: normal;
+}
+@mixin font-size-large {
+  font-size: 24px;
+  line-height: 1.5;
+  letter-spacing: normal;
+}
+@mixin font-size-x-large {
+  font-size: 32px;
+  line-height: 1.5;
+  letter-spacing: normal;
+}
+
+$font-weight-light: 300;
+$font-weight-regular: 400;
+$font-weight-bold: 700;
+
+$font-family-primary: "Noto Sans TC", sans-serif;
+
+// screen size
+$mobile-small: 320px;
+$mobile-middle: 375px;
+$mobile-large: 414px;
+$tablet-small: 480px;
+$tablet-large: 768px;
+$screen-small: 1024px;
+$screen-middle: 1280px;
+$screen-large: 1960px;
+
+// color
+$accentColor: #2ea4cc;
+
+// button
+
+@mixin button-primary {
+  border: none;
+  padding: 0.5em 2em;
+  border-radius: 0.5em;
+  background-color: $accentColor;
+  color: #fff;
+  &:hover, &:active {
+    background-color: darken($accentColor, 5%);
+  }
+}
+
+@mixin button-secondary {
+  border: none;
+  padding: 0.5em 2em;
+  border-radius: 0.5em;
+  background-color: transparent;
+  color:$accentColor;
+  &:hover, &:active {
+    background-color: lighten($accentColor, 40%);
+  }
+}
