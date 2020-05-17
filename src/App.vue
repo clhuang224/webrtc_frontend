@@ -38,6 +38,7 @@ export default {
   margin: auto;
   min-width: $mobile-small;
   height: 100vh;
+  overflow: hidden;
   & > .cover {
     position: fixed;
     height: 100vh;
