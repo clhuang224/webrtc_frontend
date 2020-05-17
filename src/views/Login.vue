@@ -1,12 +1,13 @@
 <template>
   <div class="login">
-    <main class="main">
+    <form class="form" @submit.prevent="login()">
       <div class="input">
         <input
           id="username"
           type="text"
           v-model="username"
           :class="{ hasValue: username !== '' }"
+          required
         />
         <label for="username">{{ $t("username") }}</label>
       </div>
@@ -16,11 +17,12 @@
           type="password"
           v-model="password"
           :class="{ hasValue: password !== '' }"
+          required
         />
         <label for="password">{{ $t("password") }}</label>
       </div>
-      <button class="button" @click="login()">{{ $t("login") }}</button>
-    </main>
+      <input type="submit" class="button" :value="`${$t('login')}`" />
+    </form>
     <aside class="aside">
       <span
         >{{ $t("ifHavingAccount") }}
@@ -33,6 +35,7 @@
 </template>
 
 <script>
+import { mapGetters } from 'vuex';
 export default {
   name: "Login",
   data() {
@@ -41,12 +44,25 @@ export default {
       password: "",
     };
   },
+  computed:{
+    ...mapGetters(['isLogin'])
+  },
   methods: {
     login() {
-      this.$store.dispatch("LOGIN", {
+      this.$store.dispatch("login", {
         username: this.username,
         password: this.password,
       });
+      if(this.isLogin === true)
+      {
+        this.$router.push('/');
+        this.username = '';
+        this.password = '';
+      }
+      else
+      {
+        alert('登入失敗');
+      }
     },
   },
 };
@@ -59,14 +75,14 @@ export default {
   justify-content: center;
   height: 100%;
   @include font-size-regular;
-  .main {
+  .form {
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
   }
 }
-.main {
+.form {
   .input {
     display: flex;
     align-items: center;

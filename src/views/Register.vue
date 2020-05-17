@@ -1,12 +1,13 @@
 <template>
   <div class="register">
-    <main class="main">
+    <form class="form" @submit.prevent="register()">
       <div class="input">
         <input
           id="username"
           type="text"
           v-model="username"
           :class="{ hasValue: username !== '' }"
+          required
         />
         <label for="username">{{ $t("username") }}</label>
       </div>
@@ -16,11 +17,12 @@
           type="password"
           v-model="password"
           :class="{ hasValue: password !== '' }"
+          required
         />
         <label for="password">{{ $t("password") }}</label>
       </div>
-      <button class="button" @click="register()">{{ $t("register") }}</button>
-    </main>
+      <input type="submit" class="button" :value="`${$t('register')}`">
+    </form>
     <aside class="aside">
       <span
         >{{ $t("ifHavingAccount") }}
@@ -43,7 +45,7 @@ export default {
   },
   methods: {
     register() {
-      this.$store.dispatch("REGISTER", {
+      this.$store.dispatch("register", {
         username: this.username,
         password: this.password
       });
@@ -60,14 +62,14 @@ export default {
   justify-content: center;
   height: 100%;
   @include font-size-regular;
-  .main {
+  .form {
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
   }
 }
-.main {
+.form {
   .input {
     display: flex;
     align-items: center;
