@@ -1,6 +1,6 @@
 <template>
-  <div class="rxSetting" @submit.prevent="joinRoom()">
-    <form class="form">
+  <div class="rxSetting">
+    <form class="form" @submit.prevent="joinRoom()">
       <h2 class="fieldTitle">{{ $t("roomId") }}</h2>
       <div class="field">
         <input
@@ -20,7 +20,7 @@
           "
         />
       </div>
-      <button class="button">{{ $t("joinRoom") }}</button>
+      <input type="submit" class="button" :value="`${$t('joinRoom')}`" />
     </form>
   </div>
 </template>
