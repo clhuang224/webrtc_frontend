@@ -1,39 +1,37 @@
 <template>
   <div class="txSetting">
-    <form class="form" @submit.prevent="openRoom()">
-      <h2 class="fieldTitle">{{ $t("roomId") }}</h2>
-      <div class="field">{{ roomData.id }}</div>
-      <h2 class="fieldTitle">{{ $t("password") }}</h2>
-      <div class="field">
-        <label for="togglePassword">{{ $t("ifUsingPassword") }}</label>
-        <button
-          class="switchButton"
-          id="togglePassword"
-          :class="{ active: passwordDisabled === false }"
-          @click="passwordDisabled = !passwordDisabled"
-        ></button>
-      </div>
-      <div class="field" v-if="passwordDisabled === false">
-        <input
-          type="password"
-          class="input"
-          :placeholder="`${$t('enter', { item: $t('password') })}`"
-        />
-      </div>
-      <div class="iconButtons">
-        <button
-          class="iconButton shareScreen"
-          :class="{ active: shareScreen === true }"
-          @click="shareScreen = !shareScreen"
-        ></button>
-        <button
-          class="iconButton shareVoice"
-          :class="{ active: shareVoice === true }"
-          @click="shareVoice = !shareVoice"
-        ></button>
-      </div>
-      <input type="submit" class="button" :value="$t('openRoom')" />
-    </form>
+    <h2 class="fieldTitle">{{ $t("roomId") }}</h2>
+    <div class="field">{{ roomData.id }}</div>
+    <h2 class="fieldTitle">{{ $t("password") }}</h2>
+    <div class="field">
+      <label for="togglePassword">{{ $t("ifUsingPassword") }}</label>
+      <button
+        class="switchButton"
+        id="togglePassword"
+        :class="{ active: passwordDisabled === false }"
+        @click="passwordDisabled = !passwordDisabled"
+      ></button>
+    </div>
+    <div class="field" v-if="passwordDisabled === false">
+      <input
+        type="password"
+        class="input"
+        :placeholder="`${$t('enter', { item: $t('password') })}`"
+      />
+    </div>
+    <div class="iconButtons">
+      <button
+        class="iconButton shareScreen"
+        :class="{ active: shareScreen === true }"
+        @click="shareScreen = !shareScreen"
+      ></button>
+      <button
+        class="iconButton shareVoice"
+        :class="{ active: shareVoice === true }"
+        @click="shareVoice = !shareVoice"
+      ></button>
+    </div>
+    <button class="button" @click="openRoom()">{{ $t("openRoom") }}</button>
   </div>
 </template>
 
@@ -67,12 +65,11 @@ export default {
 
 <style lang="scss" scoped>
 @import "../assets/scss/_variable.scss";
+
 .txSetting {
-  height: 100%;
-}
-.txSetting .form {
   display: flex;
   flex-direction: column;
+  height: 100%;
   .fieldTitle {
     @include font-size-regular;
     padding: 0 1em;
