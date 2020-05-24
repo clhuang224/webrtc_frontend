@@ -3,10 +3,8 @@ import VueRouter from "vue-router";
 import Home from "../views/Home.vue";
 import Login from "../views/Login.vue";
 import Register from "../views/Register.vue";
-import RxSetting from "../views/RxSetting.vue";
-import TxSetting from "../views/TxSetting.vue";
-import RxRoom from "../views/RxRoom.vue";
-import TxRoom from "../views/TxRoom.vue";
+import Setting from "../views/Setting.vue";
+import Room from "../views/Room.vue";
 
 Vue.use(VueRouter);
 
@@ -30,27 +28,15 @@ const routes = [
     meta: { requiresAuth: false }
   },
   {
-    path: "/rxSetting",
-    name: "RxSetting",
-    component: RxSetting,
+    path: "/setting",
+    name: "Setting",
+    component: Setting,
     meta: { requiresAuth: true }
   },
   {
-    path: "/txSetting",
-    name: "TxSetting",
-    component: TxSetting,
-    meta: { requiresAuth: true }
-  },
-  {
-    path: "/rxRoom",
-    name: "RxRoom",
-    component: RxRoom,
-    meta: { requiresAuth: true }
-  },
-  {
-    path: "/txRoom",
-    name: "TxRoom",
-    component: TxRoom,
+    path: "/room/:roomId",
+    name: "Room",
+    component: Room,
     meta: { requiresAuth: true }
   },
   {

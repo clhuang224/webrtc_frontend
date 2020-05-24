@@ -1,5 +1,5 @@
 <template>
-  <div class="txRoom">
+  <div class="room">
     <Menu v-if="toggleMenu === true" />
     <video class="video" autoplay></video>
     <div class="iconButtons" :class="{ active: toggleButtons === true }">
@@ -7,14 +7,14 @@
         <span v-if="toggleButtons === false">↑</span><span v-else>↓</span>
       </button>
       <button
-        class="iconButton shareScreen"
-        :class="{ active: shareScreen === true }"
-        @click="shareScreen = !shareScreen"
+        class="iconButton isTalking"
+        :class="{ active: isTalking === true }"
+        @click="isTalking = !isTalking"
       ></button>
       <button
-        class="iconButton shareVoice"
-        :class="{ active: shareVoice === true }"
-        @click="shareVoice = !shareVoice"
+        class="iconButton isAnnotating"
+        :class="{ active: isAnnotating === true }"
+        @click="isAnnotating = !isAnnotating"
       ></button>
       <button
         class="iconButton toggleMenu active"
@@ -28,13 +28,13 @@
 import { mapGetters } from "vuex";
 import Menu from "../components/Menu";
 export default {
-  name: "TxRoom",
+  name: "room",
   components: { Menu },
   data() {
     return {
       toggleButtons: false,
-      shareScreen: true,
-      shareVoice: true,
+      isTalking: false,
+      isAnnotating: false,
       toggleMenu: false,
     };
   },
@@ -42,13 +42,14 @@ export default {
     ...mapGetters(["roomData"]),
   },
   methods: {
-    updateRoom() {},
+    talk() {},
+    annotate() {},
   },
 };
 </script>
 <style lang="scss" scoped>
 @import "../assets/scss/_variable.scss";
-.txRoom {
+.room {
   position: relative;
   height: 100%;
   .video {
@@ -89,11 +90,11 @@ export default {
     .iconButton {
       @include button-icon(5em, 5em);
       margin: 5px 10px;
-      &.shareScreen {
-        background-image: url(../assets/img/icon-shareScreen.svg);
+      &.isAnnotating {
+        background-image: url(../assets/img/icon-annotator.svg);
       }
-      &.shareVoice {
-        background-image: url(../assets/img/icon-shareVoice.svg);
+      &.isTalking {
+        background-image: url(../assets/img/icon-talker.svg);
       }
       &.toggleMenu {
         background-image: url(../assets/img/icon-menu.svg);

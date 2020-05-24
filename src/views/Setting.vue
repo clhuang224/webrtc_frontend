@@ -1,11 +1,12 @@
 <template>
-  <div class="rxSetting">
+  <div class="setting">
     <form class="form" @submit.prevent="joinRoom()">
       <h2 class="fieldTitle">{{ $t("roomId") }}</h2>
       <div class="field">
         <input
           type="text"
           class="input"
+          v-model="roomId"
           :placeholder="`${$t('enter', { item: $t('roomId') })}`"
           required
         />
@@ -15,6 +16,7 @@
         <input
           type="password"
           class="input"
+          v-model="password"
           :placeholder="
             `${$t('enter', { item: $t('password') })}${$t('emptyIfNotSet')}`
           "
@@ -28,7 +30,7 @@
 <script>
 import { mapGetters } from "vuex";
 export default {
-  name: "RxSetting",
+  name: "setting",
   data() {
     return {
       roomId: "",
@@ -44,7 +46,7 @@ export default {
         roomId: this.roomId,
         password: this.password,
       });
-      this.$router.push("/rxRoom");
+      this.$router.push(`/room/${this.roomId}`);
     },
   },
 };
@@ -52,10 +54,10 @@ export default {
 
 <style lang="scss" scoped>
 @import "../assets/scss/_variable.scss";
-.rxSetting {
+.setting {
   height: 100%;
 }
-.rxSetting .form {
+.setting .form {
   display: flex;
   flex-direction: column;
   .fieldTitle {
