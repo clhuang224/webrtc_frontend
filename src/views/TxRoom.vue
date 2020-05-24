@@ -43,8 +43,6 @@ export default {
   },
   methods: {
     updateRoom() {},
-    leaveRoom() {},
-    checkParticipants() {},
   },
 };
 </script>

@@ -21,7 +21,7 @@
         />
         <label for="password">{{ $t("password") }}</label>
       </div>
-      <input type="submit" class="button" :value="`${$t('register')}`">
+      <input type="submit" class="button" :value="`${$t('register')}`" />
     </form>
     <aside class="aside">
       <span
@@ -40,17 +40,18 @@ export default {
   data() {
     return {
       username: "",
-      password: ""
+      password: "",
     };
   },
   methods: {
     register() {
       this.$store.dispatch("register", {
         username: this.username,
-        password: this.password
+        password: this.password,
       });
-    }
-  }
+      this.$router.push("/login");
+    },
+  },
 };
 </script>
 

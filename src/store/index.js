@@ -6,14 +6,14 @@ Vue.use(Vuex);
 export default new Vuex.Store({
   state: {
     isLogin: false,
-      // 測試用
+    // 測試用
     userData: {
-      username: 'test'
+      username: "test",
     },
     roomData: {
-      uri: 'rest',
-      rxToken: 'test',
-      id: 'XXXXXXXXX'
+      uri: "rest",
+      rxToken: "test",
+      id: "XXXXXXXXX",
     },
   },
   mutations: {
@@ -26,7 +26,9 @@ export default new Vuex.Store({
     // REGISTER(state, payload) {},
     LOGOUT(state) {
       state.isLogin = false;
-    }
+    },
+    // OPEN_ROOM(state, payload) {},
+    // JOIN_ROOM(state, payload) {},
   },
   actions: {
     login: (context, payload) => {
@@ -37,6 +39,12 @@ export default new Vuex.Store({
     },
     logout: (context) => {
       context.commit("LOGOUT");
+    },
+    openRoom: (context, payload) => {
+      context.commit("OPEN_ROOM", payload);
+    },
+    joinRoom: (context, payload) => {
+      context.commit("JOIN_ROOM", payload);
     },
   },
   getters: {
