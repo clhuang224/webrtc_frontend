@@ -1,7 +1,7 @@
 <template>
   <div class="room">
     <Menu v-if="toggleMenu === true" />
-    <video class="video" autoplay></video>
+    <video class="video" id="remoteVideo" autoplay />
     <div class="iconButtons" :class="{ active: toggleButtons === true }">
       <button class="toggleButtons" @click="toggleButtons = !toggleButtons">
         <span v-if="toggleButtons === false">↑</span><span v-else>↓</span>
@@ -27,6 +27,7 @@
 <script>
 import { mapGetters } from "vuex";
 import Menu from "../components/Menu";
+import { MgSdk } from "../assets/js/mgsdk.js";
 export default {
   name: "room",
   components: { Menu },
@@ -36,6 +37,10 @@ export default {
       isTalking: false,
       isAnnotating: false,
       toggleMenu: false,
+      API_BASE_URL: `${process.env.VUE_APP_SERVER}`,
+      DISPLAY_NAME: "DemoOnline",
+      conn: null,
+      session: null,
     };
   },
   computed: {
@@ -44,6 +49,79 @@ export default {
   methods: {
     talk() {},
     annotate() {},
+    async jsonApiGet(apiUrl) {
+      let result;
+      await this.$http({
+        method: "get",
+        url: apiUrl,
+        headers: {
+          "Content-Type": "application/json; charset=utf-8",
+          // Authorization: "Bearer " + token,
+        },
+        // data: data,
+      })
+        .then((res) => {
+          result = res;
+        })
+        .catch((err) => {
+          result = err;
+        });
+      return result;
+    },
+    connectService(service, uri, token, stream, displayName) {
+      this.conn = MgSdk.connect(service, uri, token, stream, displayName);
+
+      this.conn.onopen = async () => {
+        console.log("onopen");
+      };
+
+      this.conn.onclose = async () => {
+        console.log("onclose");
+        this.setRemoteVideo(null);
+      };
+
+      this.conn.onsignalingstatechange = async () => {
+        console.log("onsignalingstatechange", this.conn.signalingState);
+      };
+
+      this.conn.oniceconnectionstatechange = async () => {
+        console.log("oniceconnectionstatechange", this.conn.iceConnectionState);
+      };
+
+      this.conn.ontrack = async (evt) => {
+        console.log("ontrack");
+        this.setRemoteVideo(evt.streams[0]);
+      };
+
+      // mcu layout
+      this.conn.onlayout = async (evt) => {
+        console.log("onlayout", evt);
+      };
+    },
+    setRemoteVideo(stream) {
+      MgSdk.setVideoStream("#remoteVideo", stream);
+    },
+    async startRx() {
+      let result = await this.jsonApiGet(
+        this.API_BASE_URL + "/sessions/123456"
+      );
+      if (!result) {
+        console.log("session data error:", result);
+      } else {
+        this.session = result.data.data;
+        console.log("Session:", this.session);
+        await this.connectService(
+          "spRx",
+          this.session.uri,
+          this.session.rxToken,
+          null,
+          this.DISPLAY_NAME
+        );
+      }
+    },
+  },
+  mounted() {
+    this.startRx();
   },
 };
 </script>
@@ -55,6 +133,7 @@ export default {
   .video {
     background-color: $textColor;
     height: 100%;
+    width: 100%;
     z-index: 1;
   }
   .iconButtons {
