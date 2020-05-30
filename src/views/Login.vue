@@ -3,13 +3,13 @@
     <form class="form" @submit.prevent="login()">
       <div class="input">
         <input
-          id="username"
-          type="text"
-          v-model="username"
-          :class="{ hasValue: username !== '' }"
+          id="email"
+          type="email"
+          v-model="email"
+          :class="{ hasValue: email !== '' }"
           required
         />
-        <label for="username">{{ $t("username") }}</label>
+        <label for="email">{{ $t("email") }}</label>
       </div>
       <div class="input">
         <input
@@ -35,33 +35,30 @@
 </template>
 
 <script>
-import { mapGetters } from 'vuex';
+import { mapGetters } from "vuex";
 export default {
   name: "Login",
   data() {
     return {
-      username: "",
+      email: "",
       password: "",
     };
   },
-  computed:{
-    ...mapGetters(['isLogin'])
+  computed: {
+    ...mapGetters(["isLogin"]),
   },
   methods: {
     login() {
       this.$store.dispatch("login", {
-        username: this.username,
+        email: this.email,
         password: this.password,
       });
-      if(this.isLogin === true)
-      {
-        this.$router.push('/');
-        this.username = '';
-        this.password = '';
-      }
-      else
-      {
-        alert('登入失敗');
+      if (this.isLogin === true) {
+        this.$router.push("/");
+        this.email = "";
+        this.password = "";
+      } else {
+        alert("登入失敗");
       }
     },
   },
@@ -145,16 +142,16 @@ export default {
   "tw": {
     "login" : "登入",
     "register" : "註冊",
-    "username" : "帳號",
+    "email" : "信箱",
     "password" : "密碼",
     "ifHavingAccount" : "還沒有帳號嗎？",
     "CreateAnAcount" : "新建帳戶"
   },
   "en": {
-    "login" : "login",
-    "register" : "register",
-    "username" : "username",
-    "password" : "password",
+    "login" : "Login",
+    "register" : "Register",
+    "email" : "Email",
+    "password" : "Password",
     "ifHavingAccount" : "No account ?",
     "CreateAnAcount" : "Create an account"
   }

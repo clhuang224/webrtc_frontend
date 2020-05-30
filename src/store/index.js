@@ -1,12 +1,12 @@
 import Vue from "vue";
 import Vuex from "vuex";
+import axios from "axios";
 
 Vue.use(Vuex);
 
 export default new Vuex.Store({
   state: {
     isLogin: false,
-    // 測試用
     userData: {
       username: "test",
     },
@@ -15,20 +15,62 @@ export default new Vuex.Store({
       rxToken: "test",
       id: "XXXXXXXXX",
     },
+    registerResponse: {},
+    joinRoomResponse: {},
   },
   mutations: {
     LOGIN(state, payload) {
-      // 測試用
-      if (payload.username == "test" && payload.password == "testtest") {
-        state.isLogin = true;
-      }
+      axios({
+        method: "post",
+        url: `${process.env.VUE_APP_SERVER}/users/login`,
+        headers: {
+          "Content-Type": "application/json; charset=utf-8",
+        },
+        data: payload,
+      }).then((res) => {
+        if (res.data.result.success === true) {
+          state.isLogin = true;
+          state.userData = res.data.result.user;
+        }
+      });
     },
-    // REGISTER(state, payload) {},
+    REGISTER(state, payload) {
+      axios({
+        method: "post",
+        url: `${process.env.VUE_APP_SERVER}/users/register`,
+        headers: {
+          "Content-Type": "application/json; charset=utf-8",
+        },
+        data: payload,
+      }).then((res) => {
+        state.registerResponse = res;
+      });
+    },
     LOGOUT(state) {
-      state.isLogin = false;
+      axios({
+        method: "get",
+        url: `${process.env.VUE_APP_SERVER}/users/logout`,
+        headers: {
+          "Content-Type": "application/json; charset=utf-8",
+        },
+      }).then((res) => {
+        if (res.data.success === true) {
+          state.isLogin = false;
+        }
+      });
     },
-    // OPEN_ROOM(state, payload) {},
-    // JOIN_ROOM(state, payload) {},
+    JOIN_ROOM(state, payload) {
+      axios({
+        method: "post",
+        url: `${process.env.VUE_APP_SERVER}/index/join/${payload.roomId}`,
+        headers: {
+          "Content-Type": "application/json; charset=utf-8",
+        },
+        data: payload.password,
+      }).then((res) => {
+        state.joinRoomResponse = res;
+      });
+    },
   },
   actions: {
     login: (context, payload) => {
@@ -56,6 +98,12 @@ export default new Vuex.Store({
     },
     roomData(state) {
       return state.roomData;
+    },
+    registerResponse(state) {
+      return state.registerResponse;
+    },
+    joinRoomResponse(state) {
+      return state.joinRoomResponse;
     },
   },
 });
