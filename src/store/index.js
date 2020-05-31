@@ -24,7 +24,7 @@ export default new Vuex.Store({
         method: "post",
         url: `${process.env.VUE_APP_SERVER}/users/login`,
         headers: {
-          "Content-Type": "application/json; charset=utf-8",
+          "Content-Type": "multipart/form-data",
         },
         data: payload,
       }).then((res) => {

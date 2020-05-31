@@ -48,11 +48,11 @@ export default {
     ...mapGetters(["isLogin"]),
   },
   methods: {
-    login() {
-      this.$store.dispatch("login", {
-        email: this.email,
-        password: this.password,
-      });
+    async login() {
+      let form = await new FormData();
+      await form.set("email", this.email);
+      await form.set("password", this.password);
+      await this.$store.dispatch("login", form);
       if (this.isLogin === true) {
         this.$router.push("/");
         this.email = "";
@@ -61,7 +61,7 @@ export default {
         alert("登入失敗");
       }
     },
-  },
+  }
 };
 </script>
 <style lang="scss" scoped>
