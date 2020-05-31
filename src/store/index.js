@@ -22,6 +22,7 @@ export default new Vuex.Store({
     LOGIN(state, payload) {
       axios({
         method: "post",
+        withCredentials: true,
         url: `${process.env.VUE_APP_SERVER}/users/login`,
         headers: {
           "Content-Type": "multipart/form-data",
