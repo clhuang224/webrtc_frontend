@@ -19,21 +19,11 @@ export default new Vuex.Store({
     joinRoomResponse: {},
   },
   mutations: {
-    LOGIN(state, payload) {
-      axios({
-        method: "post",
-        withCredentials: true,
-        url: `${process.env.VUE_APP_SERVER}/users/login`,
-        headers: {
-          "Content-Type": "multipart/form-data",
-        },
-        data: payload,
-      }).then((res) => {
-        if (res.data.result.success === true) {
-          state.isLogin = true;
-          state.userData = res.data.result.user;
-        }
-      });
+    IS_LOGIN(state, payload) {
+      state.isLogin = payload;
+    },
+    USER_DATA(state, payload) {
+      state.userData = payload;
     },
     REGISTER(state, payload) {
       axios({
@@ -75,7 +65,20 @@ export default new Vuex.Store({
   },
   actions: {
     login: (context, payload) => {
-      context.commit("LOGIN", payload);
+      axios({
+        method: "post",
+        withCredentials: true,
+        url: `${process.env.VUE_APP_SERVER}/users/login`,
+        headers: {
+          "Content-Type": "multipart/form-data",
+        },
+        data: payload,
+      }).then((res) => {
+        if (res.data.success === true) {
+          context.commit("IS_LOGIN", true);
+          context.commit("USER_DATA", res.data.result.user);
+        }
+      });
     },
     register: (context, payload) => {
       context.commit("REGiSTER", payload);
