@@ -3,13 +3,23 @@
     <form class="form" @submit.prevent="register()">
       <div class="input">
         <input
-          id="username"
+          id="name"
           type="text"
-          v-model="username"
-          :class="{ hasValue: username !== '' }"
+          v-model="name"
+          :class="{ hasValue: name !== '' }"
           required
         />
-        <label for="username">{{ $t("username") }}</label>
+        <label for="name">{{ $t("name") }}</label>
+      </div>
+      <div class="input">
+        <input
+          id="email"
+          type="email"
+          v-model="email"
+          :class="{ hasValue: email !== '' }"
+          required
+        />
+        <label for="email">{{ $t("email") }}</label>
       </div>
       <div class="input">
         <input
@@ -20,6 +30,16 @@
           required
         />
         <label for="password">{{ $t("password") }}</label>
+      </div>
+      <div class="input">
+        <input
+          id="confirmPassword"
+          type="password"
+          v-model="confirmPassword"
+          :class="{ hasValue: confirmPassword !== '' }"
+          required
+        />
+        <label for="confirmPassword">{{ $t("confirmPassword") }}</label>
       </div>
       <input type="submit" class="button" :value="`${$t('register')}`" />
     </form>
@@ -35,21 +55,32 @@
 </template>
 
 <script>
+import { mapGetters } from "vuex";
 export default {
   name: "Register",
   data() {
     return {
-      username: "",
+      name: "",
+      email: "",
       password: "",
+      confirmPassword: "",
     };
+  },
+  computed: {
+    ...mapGetters(["registerResponse"]),
   },
   methods: {
     register() {
       this.$store.dispatch("register", {
-        username: this.username,
+        name: this.name,
+        email: this.email,
         password: this.password,
+        password2: this.confirmPassword,
       });
-      this.$router.push("/login");
+      if (this.registerResponse.success) {
+        alert(this.$t("registerSucceed"));
+        this.$router.push("/login");
+      }
     },
   },
 };
@@ -134,16 +165,22 @@ export default {
   "tw": {
     "login" : "登入",
     "register" : "註冊",
-    "username" : "帳號",
+    "name" : "暱稱",
+    "email" : "信箱",
     "password" : "密碼",
-    "ifHavingAccount" : "已經有帳號了嗎？"
+    "confirmPassword" : "確認密碼",
+    "ifHavingAccount" : "已經有帳號了嗎？",
+    "registerSucceed" : "註冊成功"
   },
   "en": {
-    "login" : "login",
-    "register" : "register",
-    "username" : "username",
-    "password" : "password",
-    "ifHavingAccount" : "Already have a account ?"
+    "login" : "Login",
+    "register" : "Register",
+    "name" : "Name",
+    "email" : "Email",
+    "password" : "Password",
+    "confirmPassword" : "Comfirm password",
+    "ifHavingAccount" : "Already have a account ?",
+    "registerSucceed" : "Register succeed"
   }
 }
 </i18n>
