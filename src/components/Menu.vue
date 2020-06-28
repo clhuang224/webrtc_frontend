@@ -15,7 +15,7 @@ import { mapGetters } from "vuex";
 export default {
   name: "Menu",
   computed: {
-    ...mapGetters(["roomData"]),
+    ...mapGetters(["roomData"])
   },
   methods: {
     closeMenu() {
@@ -24,8 +24,8 @@ export default {
     leaveRoom() {
       this.$router.push("/");
     },
-    checkParticipants() {},
-  },
+    checkParticipants() {}
+  }
 };
 </script>
 <style lang="scss" scoped>

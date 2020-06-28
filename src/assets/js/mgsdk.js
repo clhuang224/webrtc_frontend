@@ -117,9 +117,9 @@
             maxWidth: width,
             maxHeight: height,
             minFrameRate: 15,
-            maxFrameRate: 30,
-          },
-        },
+            maxFrameRate: 30
+          }
+        }
       };
       let stream = await navigator.mediaDevices.getUserMedia(constraints);
 
@@ -136,12 +136,12 @@
         video: {
           mandatory: {
             maxWidth: maxWidth,
-            maxHeight: maxHeight,
+            maxHeight: maxHeight
             // "maxFrameRate": 30,
-          },
+          }
           // cursor: "always",
         },
-        audio: false,
+        audio: false
         // audio: {
         // 	// echoCancellation: true,
         // 	// noiseSuppression: true,
@@ -178,7 +178,7 @@
 
       let offerOptions = {
         offerToReceiveAudio: self.service != "spTx",
-        offerToReceiveVideo: self.service != "spTx",
+        offerToReceiveVideo: self.service != "spTx"
       };
 
       self.ws = await connectWebSocket(
@@ -271,14 +271,14 @@
         }
       };
 
-      ws.onerror = (evt) => {
+      ws.onerror = evt => {
         console.log("ws onerror:", evt);
         if (timer != null) {
           clearInterval(timer);
         }
       };
 
-      ws.onmessage = async (evt) => {
+      ws.onmessage = async evt => {
         console.log("ws onmessage:", evt);
         try {
           let msg = JSON.parse(evt.data);
@@ -346,7 +346,7 @@
                 JSON.stringify({
                   method: "offer",
                   displayName: displayName,
-                  description: pc.localDescription,
+                  description: pc.localDescription
                 })
               );
               offerSent = true;
@@ -362,7 +362,7 @@
         console.log("onconnectionstatechange", pc.connectionState);
       };
 
-      pc.onsignalingstatechange = async (evt) => {
+      pc.onsignalingstatechange = async evt => {
         // console.log("onsignalingstatechange", pc.signalingState);
         self.signalingState = pc.signalingState;
         if (isAsyncFunc(self.onsignalingstatechange)) {
@@ -372,7 +372,7 @@
         }
       };
 
-      pc.oniceconnectionstatechange = async (evt) => {
+      pc.oniceconnectionstatechange = async evt => {
         // console.log("oniceconnectionstatechange", pc.iceConnectionState);
         self.iceConnectionState = pc.iceConnectionState;
         if (isAsyncFunc(self.oniceconnectionstatechange)) {
@@ -382,7 +382,7 @@
         }
       };
 
-      pc.ontrack = async (evt) => {
+      pc.ontrack = async evt => {
         // console.log("ontrack");
         if (isAsyncFunc(self.ontrack)) {
           await self.ontrack(evt);
@@ -407,7 +407,7 @@
           }
         };
 
-        stream.getTracks().forEach((track) => pc.addTrack(track, stream));
+        stream.getTracks().forEach(track => pc.addTrack(track, stream));
       } else {
         try {
           let description = await pc.createOffer(offerOptions);

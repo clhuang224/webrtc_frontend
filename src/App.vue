@@ -14,7 +14,7 @@
 export default {
   data() {
     return {
-      logoShowing: true,
+      logoShowing: true
     };
   },
   created() {
@@ -24,7 +24,7 @@ export default {
       }.bind(this),
       1000
     );
-  },
+  }
 };
 </script>
 <style lang="scss">
