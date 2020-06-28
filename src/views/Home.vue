@@ -19,7 +19,7 @@ export default {
   },
   methods: {
     logout() {
-      this.$store.dispatch("logout");
+      this.$store.dispatch("logout", { email: loginResponse.email });
       this.$router.push("/login");
     }
   }
