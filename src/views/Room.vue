@@ -40,11 +40,11 @@ export default {
       API_BASE_URL: `${process.env.VUE_APP_SERVER}`,
       DISPLAY_NAME: "DemoOnline",
       conn: null,
-      session: null,
+      session: null
     };
   },
   computed: {
-    ...mapGetters(["roomData"]),
+    ...mapGetters(["joinRoomResponse"])
   },
   methods: {
     talk() {},
@@ -55,15 +55,15 @@ export default {
         method: "get",
         url: apiUrl,
         headers: {
-          "Content-Type": "application/json; charset=utf-8",
+          "Content-Type": "application/json; charset=utf-8"
           // Authorization: "Bearer " + token,
-        },
+        }
         // data: data,
       })
-        .then((res) => {
+        .then(res => {
           result = res;
         })
-        .catch((err) => {
+        .catch(err => {
           result = err;
         });
       return result;
@@ -88,13 +88,13 @@ export default {
         console.log("oniceconnectionstatechange", this.conn.iceConnectionState);
       };
 
-      this.conn.ontrack = async (evt) => {
+      this.conn.ontrack = async evt => {
         console.log("ontrack");
         this.setRemoteVideo(evt.streams[0]);
       };
 
       // mcu layout
-      this.conn.onlayout = async (evt) => {
+      this.conn.onlayout = async evt => {
         console.log("onlayout", evt);
       };
     },
@@ -102,27 +102,18 @@ export default {
       MgSdk.setVideoStream("#remoteVideo", stream);
     },
     async startRx() {
-      let result = await this.jsonApiGet(
-        this.API_BASE_URL + "/sessions/123456"
+      await this.connectService(
+        "spRx",
+        this.joinRoomResponse.data.uri,
+        this.joinRoomResponse.data.rxToken,
+        null,
+        this.DISPLAY_NAME
       );
-      if (!result) {
-        console.log("session data error:", result);
-      } else {
-        this.session = result.data.data;
-        console.log("Session:", this.session);
-        await this.connectService(
-          "spRx",
-          this.session.uri,
-          this.session.rxToken,
-          null,
-          this.DISPLAY_NAME
-        );
-      }
-    },
+    }
   },
   mounted() {
     this.startRx();
-  },
+  }
 };
 </script>
 <style lang="scss" scoped>

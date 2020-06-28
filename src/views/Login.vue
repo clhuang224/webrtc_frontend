@@ -41,27 +41,29 @@ export default {
   data() {
     return {
       email: "",
-      password: "",
+      password: ""
     };
   },
   computed: {
-    ...mapGetters(["isLogin"]),
+    ...mapGetters(["isLogin", "isLoading", "loginResponse"])
   },
   methods: {
     login() {
-      let form = new FormData();
-      form.set("email", this.email);
-      form.set("password", this.password);
-      this.$store.dispatch("login", form);
-      if (this.isLogin === true) {
-        this.$router.push("/");
-        this.email = "";
-        this.password = "";
-      } else {
-        alert("登入失敗");
-      }
-    },
-  },
+      this.$store
+        .dispatch("login", {
+          email: this.email,
+          password: this.password
+        })
+        .then(() => {
+          alert(this.loginResponse.msg);
+          if (this.isLogin == true) {
+            this.$router.push("/");
+            this.email = "";
+            this.password = "";
+          }
+        });
+    }
+  }
 };
 </script>
 <style lang="scss" scoped>

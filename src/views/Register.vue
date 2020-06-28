@@ -63,26 +63,29 @@ export default {
       name: "",
       email: "",
       password: "",
-      confirmPassword: "",
+      confirmPassword: ""
     };
   },
   computed: {
-    ...mapGetters(["registerResponse"]),
+    ...mapGetters(["registerResponse"])
   },
   methods: {
     register() {
-      this.$store.dispatch("register", {
-        name: this.name,
-        email: this.email,
-        password: this.password,
-        password2: this.confirmPassword,
-      });
-      if (this.registerResponse.success) {
-        alert(this.$t("registerSucceed"));
-        this.$router.push("/login");
-      }
-    },
-  },
+      this.$store
+        .dispatch("register", {
+          name: this.name,
+          email: this.email,
+          password: this.password,
+          password2: this.confirmPassword
+        })
+        .then(() => {
+          alert(this.registerResponse.msg);
+          if (this.registerResponse.success === true) {
+            this.$router.push("/login");
+          }
+        });
+    }
+  }
 };
 </script>
 
@@ -169,8 +172,7 @@ export default {
     "email" : "信箱",
     "password" : "密碼",
     "confirmPassword" : "確認密碼",
-    "ifHavingAccount" : "已經有帳號了嗎？",
-    "registerSucceed" : "註冊成功"
+    "ifHavingAccount" : "已經有帳號了嗎？"
   },
   "en": {
     "login" : "Login",
@@ -179,8 +181,7 @@ export default {
     "email" : "Email",
     "password" : "Password",
     "confirmPassword" : "Comfirm password",
-    "ifHavingAccount" : "Already have a account ?",
-    "registerSucceed" : "Register succeed"
+    "ifHavingAccount" : "Already have a account ?"
   }
 }
 </i18n>

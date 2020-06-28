@@ -1,6 +1,6 @@
 <template>
   <div class="home">
-    <div class="greet">{{ $t("greet", { name: userData.username }) }}</div>
+    <div class="greet">{{ $t("greet", { name: loginResponse.name }) }}</div>
     <router-link to="/setting" tag="button" class="button">{{
       $t("joinRoom")
     }}</router-link>
@@ -15,14 +15,14 @@ import { mapGetters } from "vuex";
 export default {
   name: "Home",
   computed: {
-    ...mapGetters(["userData", "roomData"]),
+    ...mapGetters(["loginResponse"])
   },
   methods: {
     logout() {
       this.$store.dispatch("logout");
       this.$router.push("/login");
-    },
-  },
+    }
+  }
 };
 </script>
 

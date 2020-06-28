@@ -7,107 +7,121 @@ Vue.use(Vuex);
 export default new Vuex.Store({
   state: {
     isLogin: false,
-    userData: {
-      username: "test",
-    },
-    roomData: {
-      uri: "rest",
-      rxToken: "test",
-      id: "XXXXXXXXX",
-    },
+    loginResponse: {},
     registerResponse: {},
     joinRoomResponse: {},
+    isLoading: false
   },
   mutations: {
-    IS_LOGIN(state, payload) {
-      state.isLogin = payload;
-    },
-    USER_DATA(state, payload) {
-      state.userData = payload;
+    LOGIN(state, payload) {
+      if (payload.data.success == true) {
+        state.isLogin = true;
+        state.loginResponse = payload.data;
+      } else {
+        state.isLogin = false;
+        state.loginResponse = payload.data;
+      }
     },
     REGISTER(state, payload) {
-      axios({
-        method: "post",
-        url: `${process.env.VUE_APP_SERVER}/users/register`,
-        headers: {
-          "Content-Type": "application/json; charset=utf-8",
-        },
-        data: payload,
-      }).then((res) => {
-        state.registerResponse = res;
-      });
+      state.registerResponse = payload.data;
     },
-    LOGOUT(state) {
-      axios({
-        method: "get",
-        url: `${process.env.VUE_APP_SERVER}/users/logout`,
-        headers: {
-          "Content-Type": "application/json; charset=utf-8",
-        },
-      }).then((res) => {
-        if (res.data.success === true) {
-          state.isLogin = false;
-        }
-      });
+    LOGOUT(state, payload) {
+      if (payload.data.success == true) {
+        state.isLogin = false;
+      }
     },
     JOIN_ROOM(state, payload) {
-      axios({
-        method: "post",
-        url: `${process.env.VUE_APP_SERVER}/index/join/${payload.roomId}`,
-        headers: {
-          "Content-Type": "application/json; charset=utf-8",
-        },
-        data: payload.password,
-      }).then((res) => {
-        state.joinRoomResponse = res;
-      });
+      state.joinRoomResponse = payload.data;
     },
+    IS_LOADING(state, payload) {
+      state.isLoading = payload;
+    }
   },
   actions: {
     login: (context, payload) => {
-      axios({
-        method: "post",
-        withCredentials: true,
-        url: `${process.env.VUE_APP_SERVER}/users/login`,
-        headers: {
-          "Content-Type": "multipart/form-data",
-        },
-        data: payload,
-      }).then((res) => {
-        if (res.data.success === true) {
-          context.commit("IS_LOGIN", true);
-          context.commit("USER_DATA", res.data.result.user);
-        }
+      context.commit("IS_LOADING", true);
+      return new Promise(resolve => {
+        axios({
+          method: "post",
+          url: `${process.env.VUE_APP_SERVER}/users/login`,
+          headers: {
+            "Content-Type": "application/json; charset=utf-8"
+          },
+          data: payload
+        }).then(res => {
+          context.commit("LOGIN", res);
+          context.commit("IS_LOADING", false);
+          resolve();
+        });
       });
     },
     register: (context, payload) => {
-      context.commit("REGiSTER", payload);
+      context.commit("IS_LOADING", true);
+      return new Promise(resolve => {
+        axios({
+          method: "post",
+          url: `${process.env.VUE_APP_SERVER}/users/register`,
+          headers: {
+            "Content-Type": "application/json; charset=utf-8"
+          },
+          data: payload
+        }).then(res => {
+          context.commit("REGISTER", res);
+          context.commit("IS_LOADING", false);
+          resolve();
+        });
+      });
     },
-    logout: (context) => {
-      context.commit("LOGOUT");
-    },
-    openRoom: (context, payload) => {
-      context.commit("OPEN_ROOM", payload);
+    logout: (context, payload) => {
+      context.commit("IS_LOADING", true);
+      return new Promise(resolve => {
+        axios({
+          method: "post",
+          url: `${process.env.VUE_APP_SERVER}/users/logout`,
+          headers: {
+            "Content-Type": "application/json; charset=utf-8"
+          },
+          data: payload
+        }).then(res => {
+          context.commit("LOGOUT", res);
+          context.commit("IS_LOADING", false);
+          resolve();
+        });
+      });
     },
     joinRoom: (context, payload) => {
-      context.commit("JOIN_ROOM", payload);
-    },
+      context.commit("IS_LOADING", true);
+      return new Promise(resolve => {
+        axios({
+          method: "get",
+          url: `${process.env.VUE_APP_SERVER}/index/join/${payload.roomId}`,
+          headers: {
+            "Content-Type": "application/json; charset=utf-8"
+          },
+          data: payload
+        }).then(res => {
+          context.commit("JOIN_ROOM", res);
+          context.commit("IS_LOADING", false);
+          resolve();
+        });
+      });
+    }
   },
   getters: {
     isLogin(state) {
       return state.isLogin;
     },
-    userData(state) {
-      return state.userData;
+    isLoading(state) {
+      return state.isLoading;
     },
-    roomData(state) {
-      return state.roomData;
+    loginResponse(state) {
+      return state.loginResponse;
     },
     registerResponse(state) {
       return state.registerResponse;
     },
     joinRoomResponse(state) {
       return state.joinRoomResponse;
-    },
-  },
+    }
+  }
 });

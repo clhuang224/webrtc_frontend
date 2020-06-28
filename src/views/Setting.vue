@@ -34,21 +34,28 @@ export default {
   data() {
     return {
       roomId: "",
-      password: "",
+      password: ""
     };
   },
   computed: {
-    ...mapGetters(["userData"]),
+    ...mapGetters(["joinRoomResponse"])
   },
   methods: {
     joinRoom() {
-      this.$store.dispatch("joinRoom", {
-        roomId: this.roomId,
-        password: this.password,
-      });
-      this.$router.push(`/room/${this.roomId}`);
-    },
-  },
+      this.$store
+        .dispatch("joinRoom", {
+          roomId: this.roomId,
+          password: this.password
+        })
+        .then(() => {
+          if (this.joinRoomResponse.success === true) {
+            this.$router.push(`/room/${this.roomId}`);
+          } else {
+            alert(this.joinRoomResponse.msg);
+          }
+        });
+    }
+  }
 };
 </script>
 
