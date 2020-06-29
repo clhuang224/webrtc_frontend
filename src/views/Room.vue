@@ -104,8 +104,8 @@ export default {
     async startRx() {
       await this.connectService(
         "spRx",
-        this.joinRoomResponse.data.uri,
-        this.joinRoomResponse.data.rxToken,
+        this.joinRoomResponse.data.data.uri,
+        this.joinRoomResponse.data.data.rxToken,
         null,
         this.DISPLAY_NAME
       );
