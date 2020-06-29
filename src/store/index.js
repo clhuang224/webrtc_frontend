@@ -93,8 +93,8 @@ export default new Vuex.Store({
       context.commit("IS_LOADING", true);
       return new Promise(resolve => {
         axios({
-          method: "get",
-          url: `${process.env.VUE_APP_SERVER}/index/join/${payload.roomId}`,
+          method: "post",
+          url: `${process.env.VUE_APP_SERVER}/index/join/${payload.roomid}`,
           headers: {
             "Content-Type": "application/json; charset=utf-8"
           },

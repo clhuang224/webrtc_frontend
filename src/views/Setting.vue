@@ -38,13 +38,14 @@ export default {
     };
   },
   computed: {
-    ...mapGetters(["joinRoomResponse"])
+    ...mapGetters(["loginResponse","joinRoomResponse"])
   },
   methods: {
     joinRoom() {
       this.$store
         .dispatch("joinRoom", {
-          roomId: this.roomId,
+          email: this.loginResponse.email,
+          roomid: this.roomId,
           password: this.password
         })
         .then(() => {
