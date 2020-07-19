@@ -38,7 +38,7 @@ export default {
     };
   },
   computed: {
-    ...mapGetters(["loginResponse","joinRoomResponse"])
+    ...mapGetters(["loginResponse", "joinRoomResponse"])
   },
   methods: {
     joinRoom() {
@@ -61,7 +61,7 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-@import "../assets/scss/_variable.scss";
+@import "../assets/scss/_mixin.scss";
 .setting {
   height: 100%;
 }

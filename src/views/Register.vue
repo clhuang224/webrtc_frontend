@@ -90,7 +90,7 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-@import "../assets/scss/_variable.scss";
+@import "../assets/scss/_mixin.scss";
 .register {
   display: flex;
   flex-direction: column;

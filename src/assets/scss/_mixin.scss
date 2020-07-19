@@ -1,0 +1,147 @@
+@import './variable';
+
+// font
+
+@mixin font-size-small {
+  font-size: 12px;
+  line-height: 1;
+  letter-spacing: normal;
+}
+@mixin font-size-regular {
+  font-size: 16px;
+  line-height: 1;
+  letter-spacing: normal;
+}
+@mixin font-size-middle {
+  font-size: 20px;
+  line-height: 1;
+  letter-spacing: normal;
+}
+@mixin font-size-large {
+  font-size: 24px;
+  line-height: 1;
+  letter-spacing: normal;
+}
+@mixin font-size-x-large {
+  font-size: 32px;
+  line-height: 1;
+  letter-spacing: normal;
+}
+
+// button
+
+@mixin button-primary {
+  border: none;
+  width: 170px;
+  height: 42px;
+  border-radius: 10px;
+  background-color: $buttonColor;
+  color: #fff;
+  &:hover,
+  &:active {
+    background-color: $buttonColorHover;
+  }
+}
+
+// layout
+
+@mixin flex-layout($direction: row, $justifyContent: flex-start, $alignItems: center, $flexWrap: nowrap)
+{
+  display: flex;
+  justify-content: $justifyContent;
+  align-items: $alignItems;
+  flex-wrap: $flexWrap;
+}
+
+@mixin button-secondary {
+  border: none;
+  padding: 0.5em 2em;
+  border-radius: 0.5em;
+  background-color: transparent;
+  color: $accentColor;
+  &:hover,
+  &:active {
+    background-color: lighten($accentColor, 40%);
+  }
+}
+
+@mixin button-switch {
+  width: 4em;
+  height: 2em;
+  border-radius: 1em;
+  border: none;
+  position: relative;
+  background-color: lighten($textColor, 85);
+  &:after {
+    transition: 0.5s;
+    content: "";
+    display: block;
+    width: 2.5em;
+    height: 2.5em;
+    position: absolute;
+    border-radius: 50%;
+    background-color: lighten($accentColor, 20);
+    left: -0.75em;
+    top: -0.25em;
+    outline: none;
+  }
+  &.active:after {
+    background-color: $accentColor;
+    transform: translateX(3em);
+  }
+}
+
+@mixin button-icon($width, $height) {
+  background-size: $width * 0.7 $height * 0.7;
+  background-repeat: no-repeat;
+  background-position: center;
+  width: $width;
+  height: $height;
+  border-radius: 50%;
+  border: none;
+  position: relative;
+  transition: 0.5s;
+  &:not(.active):after {
+    content: "";
+    display: block;
+    width: 141.4%;
+    height: 3px;
+    background-color: $accentColor;
+    position: absolute;
+    top: 0;
+    left: 0;
+    transform-origin: 0;
+    transform: rotate(45deg);
+  }
+}
+
+// page
+
+@mixin page-desktop {
+  background-image: linear-gradient(to right, #a65552, #5a0b15);
+  @include flex-layout(row, center, center);
+  height: 100vh;
+  z-index: 0;
+  position: relative;
+  .content {
+    width: 580px;
+    height: 575px;
+    background-color: #fff;
+    position: relative;
+    padding: 45px;
+    &::before {
+      display: block;
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      z-index: -1;
+      content: "";
+      width: 80vw;
+      height: 816.715984905px;
+      background-image: linear-gradient(90deg, #5a0b15, #2b060c);
+      opacity: 0.25;
+      transform-origin: left bottom;
+      transform: rotate(0.79rad);
+    }
+  }
+}

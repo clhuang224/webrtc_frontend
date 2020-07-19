@@ -2,32 +2,6 @@
 
 @import url("https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;700&display=swap");
 
-@mixin font-size-small {
-  font-size: 12px;
-  line-height: 1;
-  letter-spacing: normal;
-}
-@mixin font-size-regular {
-  font-size: 16px;
-  line-height: 1;
-  letter-spacing: normal;
-}
-@mixin font-size-middle {
-  font-size: 20px;
-  line-height: 1.2;
-  letter-spacing: normal;
-}
-@mixin font-size-large {
-  font-size: 24px;
-  line-height: 1.5;
-  letter-spacing: normal;
-}
-@mixin font-size-x-large {
-  font-size: 32px;
-  line-height: 1.5;
-  letter-spacing: normal;
-}
-
 $font-weight-light: 300;
 $font-weight-regular: 400;
 $font-weight-bold: 700;
@@ -45,82 +19,9 @@ $screen-middle: 1280px;
 $screen-large: 1960px;
 
 // color
-$accentColor: #2ea4cc;
+$buttonColor: #f6323e;
+$buttonColorHover: #9B2322;
+$textColor: #646469;
+$textColorHover: #424144;
+$accentColor: #f6323e;
 $backgroundColor: #fff;
-$textColor: #000;
-
-// button
-
-@mixin button-primary {
-  border: none;
-  padding: 0.5em 2em;
-  border-radius: 0.5em;
-  background-color: $accentColor;
-  color: $backgroundColor;
-  &:hover,
-  &:active {
-    background-color: darken($accentColor, 5%);
-  }
-}
-
-@mixin button-secondary {
-  border: none;
-  padding: 0.5em 2em;
-  border-radius: 0.5em;
-  background-color: transparent;
-  color: $accentColor;
-  &:hover,
-  &:active {
-    background-color: lighten($accentColor, 40%);
-  }
-}
-
-@mixin button-switch {
-  width: 4em;
-  height: 2em;
-  border-radius: 1em;
-  border: none;
-  position: relative;
-  background-color: lighten($textColor, 85);
-  &:after {
-    transition: 0.5s;
-    content: "";
-    display: block;
-    width: 2.5em;
-    height: 2.5em;
-    position: absolute;
-    border-radius: 50%;
-    background-color: lighten($accentColor, 20);
-    left: -0.75em;
-    top: -0.25em;
-    outline: none;
-  }
-  &.active:after {
-    background-color: $accentColor;
-    transform: translateX(3em);
-  }
-}
-
-@mixin button-icon($width, $height) {
-  background-size: $width * 0.7 $height * 0.7;
-  background-repeat: no-repeat;
-  background-position: center;
-  width: $width;
-  height: $height;
-  border-radius: 50%;
-  border: none;
-  position: relative;
-  transition: 0.5s;
-  &:not(.active):after {
-    content: "";
-    display: block;
-    width: 141.4%;
-    height: 3px;
-    background-color: $accentColor;
-    position: absolute;
-    top: 0;
-    left: 0;
-    transform-origin: 0;
-    transform: rotate(45deg);
-  }
-}
