@@ -5,7 +5,7 @@
       :class="{ hide: logoShowing === false }"
       @click="logoShowing = false"
     >
-      <div class="logo"><img src="./assets/img/logo.png" alt="" /></div>
+      <div class="content"><img src="./assets/img/logo-m.svg" /></div>
     </div>
     <router-view />
   </div>
@@ -20,16 +20,18 @@ export default {
   created() {
     setInterval(
       function() {
-        this.logoShowing = false;
+        // this.logoShowing = false;
       }.bind(this),
-      1000
+      3000
     );
   }
 };
 </script>
 <style lang="scss">
-@import "./assets/scss/_variable.scss";
+@import "./assets/scss/_mixin.scss";
 @import "./assets/scss/_reset.scss";
+$logoWidth: 580px;
+$logoHeight: 575px;
 * {
   font-family: $font-family-primary;
   font-weight: $font-weight-regular;
@@ -40,18 +42,14 @@ export default {
   height: 100vh;
   overflow: hidden;
   & > .cover {
+    @include page-desktop;
     position: fixed;
-    height: 100vh;
-    width: 100vw;
-    background-color: #000;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+    width: 100%;
     transition: 0.5s all;
     z-index: 999;
-    img {
-      width: 100%;
-      height: auto;
+    overflow: hidden;
+    .content {
+      @include flex-layout(row, center, center);
     }
     &.hide {
       transform: translateX(-100%);

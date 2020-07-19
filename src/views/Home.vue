@@ -1,12 +1,19 @@
 <template>
-  <div class="home">
-    <div class="greet">{{ $t("greet", { name: loginResponse.name }) }}</div>
-    <router-link to="/setting" tag="button" class="button">{{
-      $t("joinRoom")
-    }}</router-link>
-    <button class="button logoutButton" @click="logout()">
-      {{ $t("logout") }}
-    </button>
+  <div :class="$style.home">
+    <div :class="$style.content">
+      <img src="../assets/img/logo-s.png" />
+      <div :class="$style.greet">
+        {{ $t("greet", { name: loginResponse.name }) }}
+      </div>
+      <div :class="$style.buttons">
+        <router-link to="/setting" tag="button" :class="$style.button">
+          {{ $t("joinRoom") }}
+        </router-link>
+        <button :class="[$style.button, $style.logoutButton]" @click="logout()">
+          {{ $t("logout") }}
+        </button>
+      </div>
+    </div>
   </div>
 </template>
 
@@ -26,22 +33,31 @@ export default {
 };
 </script>
 
-<style lang="scss" scoped>
+<style lang="scss" module>
 @import "../assets/scss/_mixin.scss";
 .home {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  height: 100%;
-  .greet {
-    @include font-size-large;
-  }
-  .button {
-    @include font-size-middle;
-    @include button-primary;
-    width: 11em;
-    margin-top: 20px;
+  @include page-desktop;
+  .content {
+    @include flex-layout(column, center, center, wrap);
+    align-content: space-between;
+    img {
+      width: 300px;
+      height: 60px;
+      padding: 0 20px;
+    }
+    .greet {
+      @include font-size-x-large;
+      color: $textColor;
+    }
+    .buttons {
+      @include flex-layout(row, space-between);
+      width: 70%;
+      margin-bottom: 32px;
+      button {
+        @include font-size-middle;
+        @include button-primary;
+      }
+    }
   }
 }
 </style>
