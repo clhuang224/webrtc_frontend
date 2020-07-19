@@ -145,3 +145,51 @@
     }
   }
 }
+
+@mixin form {
+  @include flex-layout(column, center, center, wrap);
+  color: $textColor;
+  .input {
+    width: 70%;
+    margin-top: 20px;
+    label {
+      display: block;
+      width: 100%;
+    }
+    input {
+      display: block;
+      width: 100%;
+      margin-top: 10px;
+      border: none;
+      background-color: rgba(100, 100, 105, 0.15);
+      font-size: inherit;
+      height: 38px;
+      text-indent: 1em;
+    }
+    &.visibility {
+      position: relative;
+      img {
+        position: absolute;
+        bottom: 2px;
+        right: -50px;
+        cursor: pointer;
+      }
+    }
+  }
+  .aside {
+    @include flex-layout(column, center, center, wrap);
+    @include font-size-regular;
+    width: 100%;
+    padding: 10px;
+    button {
+      @include font-size-regular;
+      @include button-secondary;
+      margin-top: 1em;
+    }
+  }
+  .button {
+    @include font-size-middle;
+    @include button-primary;
+    margin-bottom: 32px;
+  }
+}

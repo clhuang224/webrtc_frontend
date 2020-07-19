@@ -1,56 +1,67 @@
 <template>
-  <div class="register">
-    <form class="form" @submit.prevent="register()">
-      <div class="input">
+  <div :class="$style.register">
+    <div :class="$style.content">
+      <img src="../assets/img/logo-s.png" />
+      <form :class="$style.form" @submit.prevent="register()">
+        <div :class="$style.input">
+          <label for="name">{{ $t("name") }}</label>
+          <input
+            id="name"
+            type="text"
+            v-model="name"
+            :class="{ hasValue: name !== '' }"
+            required
+          />
+        </div>
+        <div :class="$style.input">
+          <label for="email">{{ $t("email") }}</label>
+          <input
+            id="email"
+            type="email"
+            v-model="email"
+            :class="{ hasValue: email !== '' }"
+            required
+          />
+        </div>
+        <div :class="$style.input">
+          <label for="password">{{ $t("password") }}</label>
+          <input
+            id="password"
+            type="password"
+            v-model="password"
+            :class="{ hasValue: password !== '' }"
+            required
+          />
+        </div>
+        <div :class="[$style.input, $style.visibility]">
+          <label for="confirmPassword">{{ $t("confirmPassword") }}</label>
+          <input
+            id="confirmPassword"
+            :type="visibility ? 'text' : 'password'"
+            v-model="confirmPassword"
+            :class="{ hasValue: confirmPassword !== '' }"
+            required
+          />
+          <img
+            :src="visibility ? eyeOpen : eye"
+            @click="visibility = !visibility"
+          />
+        </div>
+        <aside :class="$style.aside">
+          <span
+            >{{ $t("ifHavingAccount") }}
+            <router-link to="/login" tag="button">{{
+              $t("login")
+            }}</router-link></span
+          >
+        </aside>
         <input
-          id="name"
-          type="text"
-          v-model="name"
-          :class="{ hasValue: name !== '' }"
-          required
+          type="submit"
+          :class="$style.button"
+          :value="`${$t('register')}`"
         />
-        <label for="name">{{ $t("name") }}</label>
-      </div>
-      <div class="input">
-        <input
-          id="email"
-          type="email"
-          v-model="email"
-          :class="{ hasValue: email !== '' }"
-          required
-        />
-        <label for="email">{{ $t("email") }}</label>
-      </div>
-      <div class="input">
-        <input
-          id="password"
-          type="password"
-          v-model="password"
-          :class="{ hasValue: password !== '' }"
-          required
-        />
-        <label for="password">{{ $t("password") }}</label>
-      </div>
-      <div class="input">
-        <input
-          id="confirmPassword"
-          type="password"
-          v-model="confirmPassword"
-          :class="{ hasValue: confirmPassword !== '' }"
-          required
-        />
-        <label for="confirmPassword">{{ $t("confirmPassword") }}</label>
-      </div>
-      <input type="submit" class="button" :value="`${$t('register')}`" />
-    </form>
-    <aside class="aside">
-      <span
-        >{{ $t("ifHavingAccount") }}
-        <router-link to="/login" tag="button">{{
-          $t("login")
-        }}</router-link></span
-      >
-    </aside>
+      </form>
+    </div>
   </div>
 </template>
 
@@ -63,11 +74,18 @@ export default {
       name: "",
       email: "",
       password: "",
-      confirmPassword: ""
+      confirmPassword: "",
+      visibility: false
     };
   },
   computed: {
-    ...mapGetters(["registerResponse"])
+    ...mapGetters(["registerResponse"]),
+    eye() {
+      return require("@/assets/img/eye.svg");
+    },
+    eyeOpen() {
+      return require("@/assets/img/eye-open.svg");
+    }
   },
   methods: {
     register() {
@@ -89,76 +107,17 @@ export default {
 };
 </script>
 
-<style lang="scss" scoped>
+<style lang="scss" module>
 @import "../assets/scss/_mixin.scss";
 .register {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  height: 100%;
-  @include font-size-regular;
-  .form {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-  }
-}
-.form {
-  .input {
-    display: flex;
-    align-items: center;
-    border: 1px solid #aaa;
-    border-radius: 5px;
-    margin: 0.5em;
-    width: 90%;
-    position: relative;
-
-    @include font-size-middle;
-    &:focus-within {
-      border-color: $accentColor;
-      label {
-        transform: translateY(-1.5em);
-        background-color: #fff;
-        color: $accentColor;
-        font-size: 0.8em;
-      }
+  @include page-desktop;
+  .content {
+    font-size: 18px;
+    @include flex-layout(column, center, center, wrap);
+    align-content: space-between;
+    .form {
+      @include form;
     }
-    input.hasValue ~ label {
-      transform: translateY(-1.5em);
-      background-color: #fff;
-      font-size: 0.8em;
-    }
-    label {
-      transition: 0.2s all;
-      text-align: center;
-      position: absolute;
-      padding: 5px;
-      left: 10px;
-    }
-    input {
-      padding: 10px;
-      border: none;
-      background: transparent;
-      width: 100%;
-    }
-  }
-  .button {
-    @include font-size-middle;
-    @include button-primary;
-  }
-}
-.aside {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-direction: column;
-  margin-top: 20%;
-  @include font-size-regular;
-  button {
-    @include font-size-regular;
-    @include button-secondary;
-    margin-top: 1em;
   }
 }
 </style>
