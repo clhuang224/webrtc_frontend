@@ -20,7 +20,7 @@ export default {
   created() {
     setInterval(
       function() {
-        // this.logoShowing = false;
+        this.logoShowing = false;
       }.bind(this),
       3000
     );
