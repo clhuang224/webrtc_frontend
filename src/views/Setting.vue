@@ -1,29 +1,43 @@
 <template>
-  <div class="setting">
-    <form class="form" @submit.prevent="joinRoom()">
-      <h2 class="fieldTitle">{{ $t("roomId") }}</h2>
-      <div class="field">
-        <input
-          type="text"
-          class="input"
-          v-model="roomId"
-          :placeholder="`${$t('enter', { item: $t('roomId') })}`"
-          required
-        />
-      </div>
-      <h2 class="fieldTitle">{{ $t("password") }}</h2>
-      <div class="field">
-        <input
-          type="password"
-          class="input"
-          v-model="password"
-          :placeholder="
-            `${$t('enter', { item: $t('password') })}${$t('emptyIfNotSet')}`
-          "
-        />
-      </div>
-      <input type="submit" class="button" :value="`${$t('joinRoom')}`" />
-    </form>
+  <div :class="$style.setting">
+    <div :class="$style.content">
+      <img src="../assets/img/logo-s.png" />
+      <form :class="$style.form" @submit.prevent="joinRoom()">
+        <div :class="$style.input">
+          <label for="roomId">{{ $t("roomId") }}</label>
+          <input
+            id="roomId"
+            type="text"
+            v-model="roomId"
+            :class="{ hasValue: roomId !== '' }"
+            required
+          />
+        </div>
+        <div :class="$style.input">
+          <label for="password">{{ $t("password") }}</label>
+          <input
+            id="password"
+            type="password"
+            v-model="password"
+            :class="{ hasValue: password !== '' }"
+          />
+        </div>
+        <div :class="$style.buttons">
+          <router-link
+            tag="button"
+            type="button"
+            :class="$style.button"
+            to="/"
+            >{{ $t("back") }}</router-link
+          >
+          <input
+            type="submit"
+            :class="$style.button"
+            :value="`${$t('joinRoom')}`"
+          />
+        </div>
+      </form>
+    </div>
   </div>
 </template>
 
@@ -60,44 +74,22 @@ export default {
 };
 </script>
 
-<style lang="scss" scoped>
+<style lang="scss" module>
 @import "../assets/scss/_mixin.scss";
 .setting {
-  height: 100%;
-}
-.setting .form {
-  display: flex;
-  flex-direction: column;
-  .fieldTitle {
-    @include font-size-regular;
-    padding: 0 1em;
-    margin: 2.5em 0 0.5em 0;
-  }
-  .field {
-    @include font-size-middle;
-    border-width: 1px 0;
-    border-style: solid;
-    border-color: lighten($textColor, 50);
-    padding: 0.5em 1em;
-    & + .field {
-      border-top: none;
+  @include page-desktop;
+  .content {
+    font-size: 18px;
+    @include flex-layout(column, center, center, wrap);
+    align-content: space-between;
+    .form {
+      @include form;
+      height: 390px;
+      margin-top: 35px;
+      .buttons {
+        margin-top: 115px;
+      }
     }
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    .input {
-      width: 100%;
-      height: 100%;
-      border: none;
-      background-color: transparent;
-      @include font-size-middle;
-    }
-  }
-  .button {
-    align-self: center;
-    @include font-size-middle;
-    @include button-primary;
-    margin-top: 2.5em;
   }
 }
 </style>
@@ -107,15 +99,13 @@ export default {
     "roomId" : "會議編號",
     "joinRoom" : "加入會議",
     "password" : "密碼",
-    "enter" : "請輸入{item}",
-    "emptyIfNotSet" : "（若無則空白）"
+    "back" : "返回"
   },
   "en": {
     "roomId" : "Room number",
     "joinRoom" : "Join the room",
     "password" : "Password",
-    "enter" : "Enter the {item}",
-    "emptyIfNotSet" : "(empty if not set)"
+    "back" : "back"
   }
 }
 </i18n>

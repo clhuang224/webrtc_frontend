@@ -49,15 +49,6 @@ export default {
       @include font-size-x-large;
       color: $textColor;
     }
-    .buttons {
-      @include flex-layout(row, space-between);
-      width: 70%;
-      margin-bottom: 32px;
-      button {
-        @include font-size-middle;
-        @include button-primary;
-      }
-    }
   }
 }
 </style>

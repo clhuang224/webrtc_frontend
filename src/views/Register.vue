@@ -1,7 +1,6 @@
 <template>
   <div :class="$style.register">
     <div :class="$style.content">
-      <img src="../assets/img/logo-s.png" />
       <form :class="$style.form" @submit.prevent="register()">
         <div :class="$style.input">
           <label for="name">{{ $t("name") }}</label>
@@ -47,19 +46,20 @@
             @click="visibility = !visibility"
           />
         </div>
-        <aside :class="$style.aside">
-          <span
-            >{{ $t("ifHavingAccount") }}
-            <router-link to="/login" tag="button">{{
-              $t("login")
-            }}</router-link></span
+        <div :class="$style.buttons">
+          <router-link
+            tag="button"
+            type="button"
+            :class="$style.button"
+            to="/login"
+            >{{ $t("back") }}</router-link
           >
-        </aside>
-        <input
-          type="submit"
-          :class="$style.button"
-          :value="`${$t('register')}`"
-        />
+          <input
+            type="submit"
+            :class="$style.button"
+            :value="`${$t('register')}`"
+          />
+        </div>
       </form>
     </div>
   </div>
@@ -117,6 +117,10 @@ export default {
     align-content: space-between;
     .form {
       @include form;
+      height: 100%;
+      .buttons {
+        margin-top: 30px;
+      }
     }
   }
 }
@@ -131,7 +135,8 @@ export default {
     "email" : "信箱",
     "password" : "密碼",
     "confirmPassword" : "確認密碼",
-    "ifHavingAccount" : "已經有帳號了嗎？"
+    "ifHavingAccount" : "已經有帳號了嗎？",
+    "back": "返回"
   },
   "en": {
     "login" : "Login",
@@ -140,7 +145,8 @@ export default {
     "email" : "Email",
     "password" : "Password",
     "confirmPassword" : "Comfirm password",
-    "ifHavingAccount" : "Already have a account ?"
+    "ifHavingAccount" : "Already have a account ?",
+    "back": "Back"
   }
 }
 </i18n>

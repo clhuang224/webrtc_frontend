@@ -28,6 +28,16 @@
   letter-spacing: normal;
 }
 
+// layout
+
+@mixin flex-layout($direction: row, $justifyContent: flex-start, $alignItems: center, $flexWrap: nowrap)
+{
+  display: flex;
+  justify-content: $justifyContent;
+  align-items: $alignItems;
+  flex-wrap: $flexWrap;
+}
+
 // button
 
 @mixin button-primary {
@@ -37,20 +47,12 @@
   border-radius: 10px;
   background-color: $buttonColor;
   color: #fff;
+  cursor: pointer;
   &:hover,
-  &:active {
+  &:active,
+  &:focus {
     background-color: $buttonColorHover;
   }
-}
-
-// layout
-
-@mixin flex-layout($direction: row, $justifyContent: flex-start, $alignItems: center, $flexWrap: nowrap)
-{
-  display: flex;
-  justify-content: $justifyContent;
-  align-items: $alignItems;
-  flex-wrap: $flexWrap;
 }
 
 @mixin button-secondary {
@@ -124,8 +126,8 @@
   z-index: 0;
   position: relative;
   .content {
-    width: 580px;
-    height: 575px;
+    width: 490px;
+    height: 485px;
     background-color: #fff;
     position: relative;
     padding: 45px;
@@ -143,11 +145,28 @@
       transform-origin: left bottom;
       transform: rotate(0.79rad);
     }
+    .buttons {
+      @include flex-layout(row, space-between);
+      width: 75%;
+      margin-bottom: 32px;
+      .button {
+        @include font-size-middle;
+        @include button-primary;
+        margin: 0;
+      }
+    }
+    .button {
+      @include font-size-middle;
+      @include button-primary;
+      margin-bottom: 32px;
+    }
   }
 }
 
 @mixin form {
   @include flex-layout(column, center, center, wrap);
+  align-content: space-between;
+  height: 425px;
   color: $textColor;
   .input {
     width: 70%;
@@ -175,21 +194,5 @@
         cursor: pointer;
       }
     }
-  }
-  .aside {
-    @include flex-layout(column, center, center, wrap);
-    @include font-size-regular;
-    width: 100%;
-    padding: 10px;
-    button {
-      @include font-size-regular;
-      @include button-secondary;
-      margin-top: 1em;
-    }
-  }
-  .button {
-    @include font-size-middle;
-    @include button-primary;
-    margin-bottom: 32px;
   }
 }
