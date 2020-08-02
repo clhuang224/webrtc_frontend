@@ -1,11 +1,10 @@
 <template>
-  <div id="app">
+  <div id="app" :class="$style.app">
     <div
-      class="cover"
-      :class="{ hide: logoShowing === false }"
+      :class="[$style.cover, { [$style.hide]: logoShowing === false }]"
       @click="logoShowing = false"
     >
-      <div class="content"><img src="./assets/img/logo-m.svg" /></div>
+      <div :class="$style.content"><img src="./assets/img/logo-m.svg" /></div>
     </div>
     <router-view />
   </div>
@@ -27,22 +26,25 @@ export default {
   }
 };
 </script>
-<style lang="scss">
-@import "./assets/scss/_mixin.scss";
-@import "./assets/scss/_reset.scss";
-$logoWidth: 580px;
-$logoHeight: 575px;
+<style lang="scss" module>
+@import "@/assets/scss/_reset.scss";
+@import "@/assets/scss/_mixin.scss";
 * {
   font-family: $font-family-primary;
   font-weight: $font-weight-regular;
 }
-#app {
+.app {
   margin: auto;
   min-width: $mobile-small;
   height: 100vh;
   overflow: hidden;
-  & > .cover {
+  .cover {
     @include page-desktop;
+    @media (max-width: 1024px) {
+      img {
+        width: 90%;
+      }
+    }
     position: fixed;
     width: 100%;
     transition: 0.5s all;

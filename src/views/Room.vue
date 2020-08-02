@@ -136,6 +136,9 @@ export default {
     display: flex;
     justify-content: center;
     position: relative;
+    button {
+      width: 207px;
+    }
     &::before {
       content: "";
       display: block;
@@ -165,6 +168,22 @@ export default {
         "~@/assets/img/menu.svg",
         "~@/assets/img/menu-hover.svg"
       );
+    }
+  }
+  @media (max-width: 1024px) {
+    .video {
+      height: calc(100% - 93px);
+    }
+    .iconButtons {
+      height: 93px;
+      button {
+        width: 147px;
+      }
+      &::before {
+        left: 31px;
+        width: 210px;
+        background-size: 210px 42px;
+      }
     }
   }
 }

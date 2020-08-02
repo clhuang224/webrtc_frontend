@@ -53,6 +53,12 @@
   &:focus {
     background-color: $buttonColorHover;
   }
+  @media (max-width: 1024px) {
+    height: 30px;
+    font-size: 16px;
+    width: 120px;
+    border-radius: 5px;
+  }
 }
 
 @mixin button-secondary {
@@ -75,7 +81,6 @@
   background-color: $backgroundColor;
   border: none;
   color: $textColor;
-  width: 207px;
   font-size: 1.25rem;
   &::before {
     content: '';
@@ -136,8 +141,24 @@
       @include button-primary;
       margin-bottom: 32px;
     }
+    @media (max-width: 1024px) {
+      width: 348px;
+      height: 348px;
+      padding: 31px;
+      &::before {
+        height: 579.827560573px;
+      }
+      .buttons {
+        margin-bottom: 24px;
+        width: 100%;
+        .button {
+          margin: 0 15px;
+        }
+      }
+    }
   }
 }
+
 
 @mixin form {
   @include flex-layout(column, center, center, wrap);

@@ -1,7 +1,7 @@
 <template>
   <div :class="$style.menu">
     <div :class="$style.card">
-      <img src="../assets/img/logo-s.png" />
+      <img src="@/assets/img/logo-s.png" />
       <button :class="$style.closeButton" @click="closeMenu()" />
       <button :class="$style.button" @click="checkParticipants()">
         {{ $t("participants") }}
@@ -70,6 +70,13 @@ export default {
     }
     .button {
       @include button-primary;
+    }
+  }
+  @media (max-width: 1024px) {
+    .card {
+      width: 320px;
+      height: 320px;
+      padding: 31px;
     }
   }
 }

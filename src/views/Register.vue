@@ -46,20 +46,19 @@
             @click="visibility = !visibility"
           />
         </div>
-        <div :class="$style.buttons">
-          <router-link
-            tag="button"
-            type="button"
-            :class="$style.button"
-            to="/login"
-            >{{ $t("back") }}</router-link
+        <aside :class="$style.aside">
+          <span
+            >{{ $t("ifHavingAccount") }}
+            <router-link to="/login" tag="button" type="button">
+              {{ $t("login") }}
+            </router-link></span
           >
-          <input
-            type="submit"
-            :class="$style.button"
-            :value="`${$t('register')}`"
-          />
-        </div>
+        </aside>
+        <input
+          type="submit"
+          :class="$style.button"
+          :value="`${$t('register')}`"
+        />
       </form>
     </div>
   </div>
@@ -118,8 +117,32 @@ export default {
     .form {
       @include form;
       height: 100%;
-      .buttons {
-        margin-top: 30px;
+      .input {
+        margin: 5px;
+      }
+      .aside {
+        @include flex-layout(column, center, center, wrap);
+        @include font-size-regular;
+        width: 100%;
+        button {
+          @include font-size-regular;
+          @include button-secondary;
+        }
+      }
+    }
+  }
+  @media (max-width: 1024px) {
+    .content {
+      font-size: 16px;
+      .form {
+        height: auto;
+        margin-top: 0;
+        .input input {
+          height: 30px;
+        }
+        .button {
+          margin-bottom: 24px;
+        }
       }
     }
   }

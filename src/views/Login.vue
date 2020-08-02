@@ -1,7 +1,7 @@
 <template>
   <div :class="$style.login">
     <div :class="$style.content">
-      <img src="../assets/img/logo-s.png" />
+      <img src="@/assets/img/logo-s.png" />
       <form :class="$style.form" @submit.prevent="login()">
         <div :class="$style.input">
           <label for="email">{{ $t("email") }}</label>
@@ -90,6 +90,25 @@ export default {
           @include font-size-regular;
           @include button-secondary;
           margin-top: 1em;
+        }
+      }
+    }
+  }
+  @media (max-width: 1024px) {
+    .content {
+      font-size: 16px;
+      .form {
+        height: auto;
+        margin-top: 0;
+        .input input {
+          height: 30px;
+        }
+        .aside {
+          padding: 0;
+          margin-top: 0;
+        }
+        .button {
+          margin-bottom: 24px;
         }
       }
     }

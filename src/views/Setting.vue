@@ -1,7 +1,7 @@
 <template>
   <div :class="$style.setting">
     <div :class="$style.content">
-      <img src="../assets/img/logo-s.png" />
+      <img src="@/assets/img/logo-s.png" />
       <form :class="$style.form" @submit.prevent="joinRoom()">
         <div :class="$style.input">
           <label for="roomId">{{ $t("roomId") }}</label>
@@ -88,6 +88,22 @@ export default {
       margin-top: 35px;
       .buttons {
         margin-top: 115px;
+      }
+    }
+  }
+  @media (max-width: 1024px) {
+    .content {
+      font-size: 16px;
+      .form {
+        height: auto;
+        margin-top: 0;
+        .input input {
+          height: 30px;
+        }
+        .buttons {
+          width: 85%;
+          margin-top: 40px;
+        }
       }
     }
   }
