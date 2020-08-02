@@ -1,7 +1,7 @@
 <template>
   <div :class="$style.home">
     <div :class="$style.content">
-      <img src="../assets/img/logo-s.png" />
+      <img src="@/assets/img/logo-s.png" />
       <div :class="$style.greet">
         {{ $t("greet", { name: loginResponse.name }) }}
       </div>
@@ -48,6 +48,19 @@ export default {
     .greet {
       @include font-size-x-large;
       color: $textColor;
+    }
+  }
+  @media (max-width: 360px) {
+    .content {
+      font-size: 18px;
+      img {
+        margin-top: 115px;
+      }
+      .buttons {
+        flex-direction: column;
+        margin-bottom: 72px;
+        height: 42px * 2 + 29px;
+      }
     }
   }
 }

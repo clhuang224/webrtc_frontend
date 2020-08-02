@@ -138,6 +138,7 @@ export default {
     position: relative;
     button {
       width: 207px;
+      font-size: 1.25rem;
     }
     &::before {
       content: "";
@@ -183,6 +184,21 @@ export default {
         left: 31px;
         width: 210px;
         background-size: 210px 42px;
+      }
+    }
+  }
+  @media (max-width: 360px) {
+    .video {
+      height: calc(100% - 70px);
+    }
+    .iconButtons {
+      height: 70px;
+      button {
+        width: 120px;
+        font-size: 1rem;
+      }
+      &::before {
+        display: none;
       }
     }
   }

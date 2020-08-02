@@ -1,4 +1,4 @@
-@import './variable';
+@import "./variable";
 
 // font
 
@@ -30,8 +30,12 @@
 
 // layout
 
-@mixin flex-layout($direction: row, $justifyContent: flex-start, $alignItems: center, $flexWrap: nowrap)
-{
+@mixin flex-layout(
+  $direction: row,
+  $justifyContent: flex-start,
+  $alignItems: center,
+  $flexWrap: nowrap
+) {
   display: flex;
   justify-content: $justifyContent;
   align-items: $alignItems;
@@ -79,7 +83,7 @@
   }
 }
 
-@mixin button-icon ($img, $hoverImg) {
+@mixin button-icon($img, $hoverImg) {
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -87,15 +91,18 @@
   background-color: $backgroundColor;
   border: none;
   color: $textColor;
-  font-size: 1.25rem;
   &::before {
-    content: '';
+    content: "";
     display: block;
     width: 71px;
     height: 71px;
     background-image: url($img);
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
   }
-  &:hover, &.active {
+  &:hover,
+  &.active {
     color: $textColorHover;
     background-color: rgba(100, 100, 105, 0.15);
     &::before {
@@ -172,7 +179,6 @@
     }
   }
 }
-
 
 @mixin form {
   @include flex-layout(column, center, center, wrap);

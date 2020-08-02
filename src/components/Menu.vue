@@ -77,6 +77,25 @@ export default {
       width: 320px;
       height: 320px;
       padding: 31px;
+      &::after {
+        display: none;
+      }
+    }
+  }
+  @media (max-width: 360px) {
+    align-items: flex-start;
+    .card {
+      margin-top: 145px;
+      width: 290px;
+      height: 280px;
+      padding: 0;
+      justify-content: center;
+      .button {
+        margin: 14.5px 0;
+      }
+      img {
+        display: none;
+      }
     }
   }
 }

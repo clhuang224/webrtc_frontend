@@ -4,7 +4,7 @@
       :class="[$style.cover, { [$style.hide]: logoShowing === false }]"
       @click="logoShowing = false"
     >
-      <div :class="$style.content"><img src="./assets/img/logo-m.svg" /></div>
+      <div :class="$style.content"><img src="@/assets/img/logo-m.svg" /></div>
     </div>
     <router-view />
   </div>
@@ -43,6 +43,11 @@ export default {
     @media (max-width: 1024px) {
       img {
         width: 90%;
+      }
+    }
+    @media (max-width: 1024px) {
+      img {
+        width: 80%;
       }
     }
     position: fixed;

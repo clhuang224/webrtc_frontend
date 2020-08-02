@@ -107,6 +107,19 @@ export default {
       }
     }
   }
+  @media (max-width: 360px) {
+    .content {
+      font-size: 18px;
+      img {
+        margin-top: 115px;
+      }
+      .buttons {
+        flex-direction: column-reverse;
+        margin-bottom: 72px;
+        height: 42px * 2 + 29px;
+      }
+    }
+  }
 }
 </style>
 <i18n>
