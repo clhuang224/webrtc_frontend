@@ -67,53 +67,29 @@
   }
 }
 
-@mixin button-switch {
-  width: 4em;
-  height: 2em;
-  border-radius: 1em;
+@mixin button-icon ($img, $hoverImg) {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background-color: $backgroundColor;
   border: none;
-  position: relative;
-  background-color: lighten($textColor, 85);
-  &:after {
-    transition: 0.5s;
-    content: "";
+  color: $textColor;
+  width: 207px;
+  font-size: 1.25rem;
+  &::before {
+    content: '';
     display: block;
-    width: 2.5em;
-    height: 2.5em;
-    position: absolute;
-    border-radius: 50%;
-    background-color: lighten($accentColor, 20);
-    left: -0.75em;
-    top: -0.25em;
-    outline: none;
+    width: 71px;
+    height: 71px;
+    background-image: url($img);
   }
-  &.active:after {
-    background-color: $accentColor;
-    transform: translateX(3em);
-  }
-}
-
-@mixin button-icon($width, $height) {
-  background-size: $width * 0.7 $height * 0.7;
-  background-repeat: no-repeat;
-  background-position: center;
-  width: $width;
-  height: $height;
-  border-radius: 50%;
-  border: none;
-  position: relative;
-  transition: 0.5s;
-  &:not(.active):after {
-    content: "";
-    display: block;
-    width: 141.4%;
-    height: 3px;
-    background-color: $accentColor;
-    position: absolute;
-    top: 0;
-    left: 0;
-    transform-origin: 0;
-    transform: rotate(45deg);
+  &:hover, &.active {
+    color: $textColorHover;
+    background-color: rgba(100, 100, 105, 0.15);
+    &::before {
+      background-image: url($hoverImg);
+    }
   }
 }
 

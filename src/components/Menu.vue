@@ -1,12 +1,15 @@
 <template>
-  <div class="menu">
-    <button class="closeButton" @click="closeMenu()">╳</button>
-    <button class="button" @click="checkParticipants()">
-      {{ $t("participants") }}
-    </button>
-    <button class="button" @click="leaveRoom()">
-      {{ $t("leaveRoom") }}
-    </button>
+  <div :class="$style.menu">
+    <div :class="$style.card">
+      <img src="../assets/img/logo-s.png" />
+      <button :class="$style.closeButton" @click="closeMenu()" />
+      <button :class="$style.button" @click="checkParticipants()">
+        {{ $t("participants") }}
+      </button>
+      <button :class="$style.button" @click="leaveRoom()">
+        {{ $t("leaveRoom") }}
+      </button>
+    </div>
   </div>
 </template>
 
@@ -28,36 +31,46 @@ export default {
   }
 };
 </script>
-<style lang="scss" scoped>
+<style lang="scss" module>
 @import "../assets/scss/_mixin.scss";
 .menu {
   position: fixed;
-  left: 5%;
-  top: 5vh;
-  z-index: 99;
-  width: 90%;
-  height: 90vh;
-  border-radius: 1em;
-  box-shadow: 0 0 3px lighten($textColor, 50);
-  background-color: $backgroundColor;
+  width: 100%;
+  height: 100vh;
   display: flex;
-  flex-direction: column;
   justify-content: center;
   align-items: center;
-  .closeButton {
-    position: absolute;
-    right: 1em;
-    top: 1em;
-    color: $accentColor;
-    @include font-size-large;
-    font-weight: bold;
-    background-color: transparent;
-    border: none;
-  }
-  .button {
-    @include font-size-middle;
-    @include button-primary;
-    margin-top: 20px;
+  z-index: 9;
+  .card {
+    font-size: 18px;
+    padding: 45px;
+    width: 490px;
+    height: 485px;
+    background-color: $backgroundColor;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    &::after {
+      content: "";
+      display: block;
+      height: 30px;
+    }
+    .closeButton {
+      position: absolute;
+      right: 1rem;
+      top: 1rem;
+      width: 30px;
+      height: 30px;
+      background-image: url("~@/assets/img/close.svg");
+      background-color: transparent;
+      border: none;
+      cursor: pointer;
+    }
+    .button {
+      @include button-primary;
+    }
   }
 }
 </style>

@@ -1,25 +1,29 @@
 <template>
-  <div class="room">
+  <div :class="$style.room">
     <Menu v-if="toggleMenu === true" />
-    <video class="video" id="remoteVideo" autoplay />
-    <div class="iconButtons" :class="{ active: toggleButtons === true }">
-      <button class="toggleButtons" @click="toggleButtons = !toggleButtons">
-        <span v-if="toggleButtons === false">↑</span><span v-else>↓</span>
+    <video :class="$style.video" id="remoteVideo" autoplay />
+    <div :class="$style.iconButtons">
+      <button
+        :class="[$style.isTalking, { [$style.active]: isTalking === true }]"
+        @click="isTalking = !isTalking"
+      >
+        {{ $t("chat") }}
       </button>
       <button
-        class="iconButton isTalking"
-        :class="{ active: isTalking === true }"
-        @click="isTalking = !isTalking"
-      ></button>
-      <button
-        class="iconButton isAnnotating"
-        :class="{ active: isAnnotating === true }"
+        :class="[
+          $style.isAnnotating,
+          { [$style.active]: isAnnotating === true }
+        ]"
         @click="isAnnotating = !isAnnotating"
-      ></button>
+      >
+        {{ $t("annotate") }}
+      </button>
       <button
-        class="iconButton toggleMenu active"
+        :class="[$style.toggleMenu, { [$style.active]: toggleMenu === true }]"
         @click="toggleMenu = !toggleMenu"
-      ></button>
+      >
+        {{ $t("menu") }}
+      </button>
     </div>
   </div>
 </template>
@@ -33,7 +37,6 @@ export default {
   components: { Menu },
   data() {
     return {
-      toggleButtons: false,
       isTalking: false,
       isAnnotating: false,
       toggleMenu: false,
@@ -56,9 +59,7 @@ export default {
         url: apiUrl,
         headers: {
           "Content-Type": "application/json; charset=utf-8"
-          // Authorization: "Bearer " + token,
         }
-        // data: data,
       })
         .then(res => {
           result = res;
@@ -116,60 +117,69 @@ export default {
   }
 };
 </script>
-<style lang="scss" scoped>
+<style lang="scss" module>
 @import "../assets/scss/_mixin.scss";
 .room {
-  position: relative;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
   height: 100%;
   .video {
-    background-color: $textColor;
-    height: 100%;
     width: 100%;
-    z-index: 1;
+    background-color: #000;
+    height: calc(100% - 130px);
   }
   .iconButtons {
-    line-height: normal;
-    position: absolute;
-    bottom: -7em;
-    left: 0;
+    height: 130px;
     width: 100%;
-    padding: 1em 0;
     background-color: $backgroundColor;
     display: flex;
     justify-content: center;
-    transition: 0.5s;
-    &.active {
-      transform: translateY(-7em);
-    }
-    .toggleButtons {
-      @include font-size-large;
-      border: none;
-      border-radius: 50% 50% 0 0;
-      color: $accentColor;
-      background-color: $backgroundColor;
+    position: relative;
+    &::before {
+      content: "";
+      display: block;
+      width: 300px;
+      background-image: url("~@/assets/img/logo-s.png");
+      background-repeat: no-repeat;
+      background-position: center;
       position: absolute;
-      width: 3em;
-      height: 3em;
-      top: -2.5em;
-      right: 0;
-      span {
-        display: block;
-        margin-top: -0.5em;
-      }
+      left: 45px;
+      top: 0;
+      bottom: 0;
     }
-    .iconButton {
-      @include button-icon(5em, 5em);
-      margin: 5px 10px;
-      &.isAnnotating {
-        background-image: url(../assets/img/icon-annotator.svg);
-      }
-      &.isTalking {
-        background-image: url(../assets/img/icon-talker.svg);
-      }
-      &.toggleMenu {
-        background-image: url(../assets/img/icon-menu.svg);
-      }
+    .isAnnotating {
+      @include button-icon(
+        "~@/assets/img/annotate.svg",
+        "~@/assets/img/annotate-hover.svg"
+      );
+    }
+    .isTalking {
+      @include button-icon(
+        "~@/assets/img/chat.svg",
+        "~@/assets/img/chat-hover.svg"
+      );
+    }
+    .toggleMenu {
+      @include button-icon(
+        "~@/assets/img/menu.svg",
+        "~@/assets/img/menu-hover.svg"
+      );
     }
   }
 }
 </style>
+<i18n>
+{
+  "tw": {
+    "chat" : "發言",
+    "annotate" : "畫筆",
+    "menu" : "選單"
+  },
+  "en": {
+    "chat" : "Chat",
+    "annotate" : "Annotate",
+    "menu" : "Menu"
+  }
+}
+</i18n>
