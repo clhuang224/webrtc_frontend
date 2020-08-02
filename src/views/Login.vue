@@ -113,6 +113,27 @@ export default {
       }
     }
   }
+  @media (max-width: 360px) {
+    .content {
+      font-size: 18px;
+      img {
+        margin-top: 95px;
+      }
+      .form {
+        height: calc(100% - 155px);
+        .input input {
+          height: 38px;
+        }
+        .aside {
+          padding: 0;
+          margin-top: 0;
+        }
+        .button {
+          margin-bottom: 72px;
+        }
+      }
+    }
+  }
 }
 </style>
 <i18n>

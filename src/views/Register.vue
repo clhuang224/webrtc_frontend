@@ -146,6 +146,24 @@ export default {
       }
     }
   }
+  @media (max-width: 360px) {
+    .content {
+      font-size: 18px;
+      .form {
+        height: calc(100% - 75px);
+        padding-top: 75px;
+        .input input {
+          height: 38px;
+        }
+        .aside {
+          margin: 10px 0;
+        }
+        .button {
+          margin-bottom: 72px;
+        }
+      }
+    }
+  }
 }
 </style>
 
