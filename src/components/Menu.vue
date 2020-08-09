@@ -77,9 +77,9 @@ export default {
       width: 320px;
       height: 320px;
       padding: 31px;
-      &::after {
-        display: none;
-      }
+    }
+    &::after {
+      height: 10px;
     }
   }
   @media (max-width: 360px) {
@@ -94,6 +94,9 @@ export default {
         margin: 14.5px 0;
       }
       img {
+        display: none;
+      }
+      &::after {
         display: none;
       }
     }

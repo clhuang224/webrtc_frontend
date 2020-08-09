@@ -171,7 +171,14 @@ export default {
       );
     }
   }
-  @media (max-width: 1024px) {
+  @media (max-width: 1300px) {
+    .iconButtons::before {
+      left: 31px;
+      width: 210px;
+      background-size: 210px 42px;
+    }
+  }
+  @media (max-width: 1095px) {
     .video {
       height: calc(100% - 93px);
     }
@@ -180,11 +187,11 @@ export default {
       button {
         width: 147px;
       }
-      &::before {
-        left: 31px;
-        width: 210px;
-        background-size: 210px 42px;
-      }
+    }
+  }
+  @media (max-width: 910px) {
+    .iconButtons::before {
+      display: none;
     }
   }
   @media (max-width: 360px) {
@@ -192,9 +199,10 @@ export default {
       height: calc(100% - 70px);
     }
     .iconButtons {
+      display: flex;
       height: 70px;
       button {
-        width: 120px;
+        flex: 1;
         font-size: 1rem;
       }
       &::before {
