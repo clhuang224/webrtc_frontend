@@ -52,23 +52,6 @@ export default {
   methods: {
     talk() {},
     annotate() {},
-    async jsonApiGet(apiUrl) {
-      let result;
-      await this.$http({
-        method: "get",
-        url: apiUrl,
-        headers: {
-          "Content-Type": "application/json; charset=utf-8"
-        }
-      })
-        .then(res => {
-          result = res;
-        })
-        .catch(err => {
-          result = err;
-        });
-      return result;
-    },
     connectService(service, uri, token, stream, displayName) {
       this.conn = MgSdk.connect(service, uri, token, stream, displayName);
 
